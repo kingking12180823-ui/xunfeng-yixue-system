@@ -8,8 +8,8 @@
 
 ## 2. 整站登入（本次新增）
 - `middleware.ts`（Next.js Edge）：整站需登入，帳密同巽風奇門（只存 SHA-256 雜湊），登入後記住一年（HttpOnly cookie `yx`）。
-- 連 `/api/council` 也需登入 cookie。
-- 注意：原本若有 GitHub Pages 介面跨網域呼叫 `/api/council`，加登入後會被擋；請改用本 Vercel app 的介面登入後使用。
+- **只鎖頁面**：`/api/*`（含 `/api/council`）不經登入，讓現有 GitHub Pages 介面可繼續跨網域呼叫。
+- `/api/council` 的 CORS 已限 `kingking12180823-ui.github.io`；personas 指令與金鑰已在伺服器端，開放 API 不外洩專有內容。
 
 ## 3. 登入防猜（本次新增）
 - 同一 IP 15 分鐘內打錯 8 次 → 暫停 15 分鐘；每次打錯多等 1 秒。

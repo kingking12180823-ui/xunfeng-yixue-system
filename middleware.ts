@@ -3,7 +3,8 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
-export const config = { matcher: ["/((?!_next/static|_next/image|favicon.ico).*)"] };
+// 只鎖「頁面」；/api/* 不經登入（GitHub Pages 介面需跨網域呼叫 /api/council，其 CORS 已限 github.io，personas/金鑰已在伺服器端）。
+export const config = { matcher: ["/((?!_next/static|_next/image|favicon.ico|api/).*)"] };
 
 const HASH = "0e42992f35380998474b08c1df039d7cbab20c5e438b4ca4303df3ed7ae87176";
 const TOKEN = "4234fd9a59bcb5a4e896e469c3e2edd74f80c8f273eab745be2c5b81921ef243";
